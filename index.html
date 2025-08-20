@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Scolaire - Évaluations par Compétences</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Page d'accueil -->
+        <div id="home-page" class="page active">
+            <div class="main-content">
+                <div class="header">
+                    <h1>🎓 Gestion Scolaire</h1>
+                    <p>Système de gestion des évaluations par compétences</p>
+                </div>
+
+                <div class="card-grid">
+                    <div class="card" data-action="gestion">
+                        <div class="card-icon">⚙️</div>
+                        <h2>Gestion</h2>
+                        <p>Gérer les classes, niveaux, compétences, TP et évaluations</p>
+                    </div>
+
+                    <div class="card" data-action="evaluation">
+                        <div class="card-icon">📊</div>
+                        <h2>Évaluation</h2>
+                        <p>Créer et réaliser des évaluations par compétences</p>
+                    </div>
+
+                    <div class="card" data-action="traitement">
+                        <div class="card-icon">📈</div>
+                        <h2>Traitement</h2>
+                        <p>Analyser les résultats et générer des rapports</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Gestion -->
+        <div id="gestion-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="home">← Retour à l'accueil</button>
+                
+                <div class="header">
+                    <h1>⚙️ Gestion</h1>
+                    <p>Gérer les éléments de base du système</p>
+                </div>
+
+                <div class="card-grid">
+
+                    <div class="card" data-action="gestion-niveaux">
+                        <div class="card-icon">📚</div>
+                        <h2>Niveaux</h2>
+                        <p>Définir les niveaux scolaires</p>
+                    </div>
+
+                    <div class="card" data-action="gestion-classes">
+                        <div class="card-icon">🏫</div>
+                        <h2>Classes</h2>
+                        <p>Créer et gérer les classes d'élèves</p>
+                    </div>
+
+                    <div class="card" data-action="gestion-competences">
+                        <div class="card-icon">🎯</div>
+                        <h2>Compétences</h2>
+                        <p>Gérer les compétences à évaluer</p>
+                    </div>
+
+                    <div class="card" data-action="gestion-tp">
+                        <div class="card-icon">🔬</div>
+                        <h2>TP</h2>
+                        <p>Créer et gérer les travaux pratiques</p>
+                    </div>
+
+                    <div class="card" data-action="gestion-evaluations">
+                        <div class="card-icon">📝</div>
+                        <h2>Évaluations</h2>
+                        <p>Créer et gérer les évaluations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Gestion Classes -->
+        <div id="gestion-classes-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="gestion">← Retour à la gestion</button>
+                
+                <div class="header">
+                    <h1>🏫 Gestion des Classes</h1>
+                    <p>Créer, modifier et gérer les classes</p>
+                </div>
+
+                <!-- Section Import/Export -->
+                <div class="import-export-section">
+                    <div class="form-container">
+                        <h2>📁 Import/Export CSV</h2>
+                        <div class="import-export-actions">
+                            <div class="import-section">
+                                <label for="import-classes-file" class="file-label">
+                                    📥 Importer des classes
+                                    <input type="file" id="import-classes-file" accept=".csv" style="display: none;">
+                                </label>
+                                <small>Format: nom,niveauId,niveauNom</small>
+                            </div>
+                            <div class="export-section">
+                                <button type="button" id="btn-export-classes" class="btn-primary">📤 Exporter en CSV</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-grid">
+                    <div class="card" data-action="creer-classe">
+                        <div class="card-icon">➕</div>
+                        <h2>Créer une classe</h2>
+                        <p>Ajouter une nouvelle classe</p>
+                    </div>
+
+                    <div class="card" data-action="modifier-classe">
+                        <div class="card-icon">✏️</div>
+                        <h2>Modifier une classe</h2>
+                        <p>Modifier les informations d'une classe</p>
+                    </div>
+
+                    <div class="card" data-action="supprimer-classe">
+                        <div class="card-icon">🗑️</div>
+                        <h2>Supprimer une classe</h2>
+                        <p>Supprimer une classe existante</p>
+                    </div>
+
+                    <div class="card" data-action="afficher-classe">
+                        <div class="card-icon">👁️</div>
+                        <h2>Afficher une classe</h2>
+                        <p>Voir les détails d'une classe</p>
+                    </div>
+
+                    <div class="card" data-action="gestion-eleves">
+                        <div class="card-icon">👥</div>
+                        <h2>Modifier le contenu des classes</h2>
+                        <p>Gérer les élèves par classe</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Gestion Niveaux -->
+        <div id="gestion-niveaux-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="gestion">← Retour à la gestion</button>
+                
+                <div class="header">
+                    <h1>📚 Gestion des Niveaux</h1>
+                    <p>Créer et gérer les niveaux scolaires</p>
+                </div>
+
+                <!-- Section Import/Export -->
+                <div class="import-export-section">
+                    <div class="form-container">
+                        <h2>📁 Import/Export CSV</h2>
+                        <div class="import-export-actions">
+                            <div class="import-section">
+                                <label for="import-niveaux-file" class="file-label">
+                                    📥 Importer des niveaux
+                                    <input type="file" id="import-niveaux-file" accept=".csv" style="display: none;">
+                                </label>
+                                <small>Format: nom,description</small>
+                            </div>
+                            <div class="export-section">
+                                <button type="button" id="btn-export-niveaux" class="btn-primary">📤 Exporter en CSV</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-grid">
+                    <div class="card" data-action="creer-niveau">
+                        <div class="card-icon">➕</div>
+                        <h2>Créer un niveau</h2>
+                        <p>Ajouter un nouveau niveau</p>
+                    </div>
+
+                    <div class="card" data-action="modifier-niveau">
+                        <div class="card-icon">✏️</div>
+                        <h2>Modifier un niveau</h2>
+                        <p>Modifier un niveau existant</p>
+                    </div>
+
+                    <div class="card" data-action="supprimer-niveau">
+                        <div class="card-icon">🗑️</div>
+                        <h2>Supprimer un niveau</h2>
+                        <p>Supprimer un niveau</p>
+                    </div>
+
+                    <div class="card" data-action="afficher-niveau">
+                        <div class="card-icon">👁️</div>
+                        <h2>Afficher un niveau</h2>
+                        <p>Voir les détails d'un niveau</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Gestion Compétences -->
+        <div id="gestion-competences-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="gestion">← Retour à la gestion</button>
+                
+                <div class="header">
+                    <h1>🎯 Gestion des Compétences</h1>
+                    <p>Créer et gérer les compétences à évaluer</p>
+                </div>
+
+                <!-- Section Import/Export -->
+                <div class="import-export-section">
+                    <div class="form-container">
+                        <h2>📁 Import/Export CSV</h2>
+                        <div class="import-export-actions">
+                            <div class="import-section">
+                                <label for="import-competences-file" class="file-label">
+                                    📥 Importer des compétences
+                                    <input type="file" id="import-competences-file" accept=".csv" style="display: none;">
+                                </label>
+                                <small>Format: code,nom,categorie,description</small>
+                            </div>
+                            <div class="export-section">
+                                <button type="button" id="btn-export-competences" class="btn-primary">📤 Exporter en CSV</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-grid">
+                    <div class="card" data-action="creer-competence">
+                        <div class="card-icon">➕</div>
+                        <h2>Créer une compétence</h2>
+                        <p>Ajouter une nouvelle compétence</p>
+                    </div>
+
+                    <div class="card" data-action="modifier-competence">
+                        <div class="card-icon">✏️</div>
+                        <h2>Modifier une compétence</h2>
+                        <p>Modifier une compétence existante</p>
+                    </div>
+
+                    <div class="card" data-action="supprimer-competence">
+                        <div class="card-icon">🗑️</div>
+                        <h2>Supprimer une compétence</h2>
+                        <p>Supprimer une compétence</p>
+                    </div>
+
+                    <div class="card" data-action="afficher-competence">
+                        <div class="card-icon">👁️</div>
+                        <h2>Afficher une compétence</h2>
+                        <p>Voir les détails d'une compétence</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Gestion TP -->
+        <div id="gestion-tp-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="gestion">← Retour à la gestion</button>
+                
+                <div class="header">
+                    <h1>🔬 Gestion des TP</h1>
+                    <p>Créer et gérer les travaux pratiques</p>
+                </div>
+
+                <!-- Section Import/Export -->
+                <div class="import-export-section">
+                    <div class="form-container">
+                        <h2>📁 Import/Export CSV</h2>
+                        <div class="import-export-actions">
+                            <div class="import-section">
+                                <label for="import-tp-file" class="file-label">
+                                    📥 Importer des TP
+                                    <input type="file" id="import-tp-file" accept=".csv" style="display: none;">
+                                </label>
+                                <small>Format: code,nom,niveauId,description,competences</small>
+                            </div>
+                            <div class="export-section">
+                                <button type="button" id="btn-export-tp" class="btn-primary">📤 Exporter en CSV</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-grid">
+                    <div class="card" data-action="creer-tp">
+                        <div class="card-icon">➕</div>
+                        <h2>Créer un TP</h2>
+                        <p>Ajouter un nouveau TP</p>
+                    </div>
+
+                    <div class="card" data-action="modifier-tp">
+                        <div class="card-icon">✏️</div>
+                        <h2>Modifier un TP</h2>
+                        <p>Modifier un TP existant</p>
+                    </div>
+
+                    <div class="card" data-action="supprimer-tp">
+                        <div class="card-icon">🗑️</div>
+                        <h2>Supprimer un TP</h2>
+                        <p>Supprimer un TP</p>
+                    </div>
+
+                    <div class="card" data-action="afficher-tp">
+                        <div class="card-icon">👁️</div>
+                        <h2>Afficher un TP</h2>
+                        <p>Voir les détails d'un TP</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Gestion Évaluations -->
+        <div id="gestion-evaluations-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="gestion">← Retour à la gestion</button>
+                
+                <div class="header">
+                    <h1>📝 Gestion des Évaluations</h1>
+                    <p>Créer et gérer les évaluations</p>
+                </div>
+
+                <!-- Section Import/Export -->
+                <div class="import-export-section">
+                    <div class="form-container">
+                        <h2>📁 Import/Export CSV</h2>
+                        <div class="import-export-actions">
+                            <div class="import-section">
+                                <label for="import-evaluations-file" class="file-label">
+                                    📥 Importer des évaluations
+                                    <input type="file" id="import-evaluations-file" accept=".csv" style="display: none;">
+                                </label>
+                                <small>Format: code,nom,niveauId,description,competences</small>
+                            </div>
+                            <div class="export-section">
+                                <button type="button" id="btn-export-evaluations" class="btn-primary">📤 Exporter en CSV</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-grid">
+                    <div class="card" data-action="creer-evaluation">
+                        <div class="card-icon">➕</div>
+                        <h2>Créer une évaluation</h2>
+                        <p>Ajouter une nouvelle évaluation</p>
+                    </div>
+
+                    <div class="card" data-action="modifier-evaluation">
+                        <div class="card-icon">✏️</div>
+                        <h2>Modifier une évaluation</h2>
+                        <p>Modifier une évaluation existante</p>
+                    </div>
+
+                    <div class="card" data-action="supprimer-evaluation">
+                        <div class="card-icon">🗑️</div>
+                        <h2>Supprimer une évaluation</h2>
+                        <p>Supprimer une évaluation</p>
+                    </div>
+
+                    <div class="card" data-action="afficher-evaluation">
+                        <div class="card-icon">👁️</div>
+                        <h2>Afficher une évaluation</h2>
+                        <p>Voir les détails d'une évaluation</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Gestion Élèves -->
+        <div id="gestion-eleves-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="gestion-classes">← Retour aux classes</button>
+                
+                <div class="header">
+                    <h1>👥 Sélection de classe</h1>
+                    <p>Choisir une classe pour gérer ses élèves</p>
+                </div>
+
+                <div class="table-container">
+                    <h2>Sélectionner une classe</h2>
+                    <table id="select-classe-eleves-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Niveau</th>
+                                <th>Nb élèves</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Données chargées dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Gestion Élèves d'une classe -->
+        <div id="gestion-eleves-classe-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="gestion-eleves">← Retour à la sélection</button>
+                
+                <div class="header">
+                    <h1 id="gestion-eleves-titre">👥 Gestion des élèves</h1>
+                    <p>Ajouter, modifier et gérer les élèves de la classe</p>
+                </div>
+
+                <!-- Section Import/Export -->
+                <div class="import-export-section">
+                    <div class="form-container">
+                        <h2>📁 Import/Export CSV</h2>
+                        <div class="import-export-actions">
+                            <div class="import-section">
+                                <div class="import-options">
+                                    <label class="radio-label">
+                                        <input type="radio" name="import-mode" value="replace" checked>
+                                        Remplacer la liste existante
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="import-mode" value="add">
+                                        Ajouter à la liste existante
+                                    </label>
+                                </div>
+                                <label for="import-eleves-file" class="file-label">
+                                    📥 Importer des élèves
+                                    <input type="file" id="import-eleves-file" accept=".csv" style="display: none;">
+                                </label>
+                                <small>Format: nom,prenom,dateNaissance,email,telephone,adresse,photo</small>
+                            </div>
+                            <div class="export-section">
+                                <button type="button" id="btn-export-eleves" class="btn-primary">📤 Exporter en CSV</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulaire d'ajout d'élève -->
+                <div class="form-container">
+                    <h2>➕ Ajouter un élève</h2>
+                    <form id="eleve-form" class="form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nom-eleve">Nom *</label>
+                                <input type="text" id="nom-eleve" name="nom" required placeholder="Nom de famille">
+                            </div>
+                            <div class="form-group">
+                                <label for="prenom-eleve">Prénom *</label>
+                                <input type="text" id="prenom-eleve" name="prenom" required placeholder="Prénom">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="date-naissance-eleve">Date de naissance</label>
+                                <input type="date" id="date-naissance-eleve" name="dateNaissance">
+                            </div>
+                            <div class="form-group">
+                                <label for="email-eleve">Email</label>
+                                <input type="email" id="email-eleve" name="email" placeholder="email@exemple.com">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="telephone-eleve">Téléphone</label>
+                                <input type="tel" id="telephone-eleve" name="telephone" placeholder="06 12 34 56 78">
+                            </div>
+                            <div class="form-group">
+                                <label for="photo-eleve">Photo (URL)</label>
+                                <input type="url" id="photo-eleve" name="photo" placeholder="https://exemple.com/photo.jpg">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="adresse-eleve">Adresse</label>
+                            <textarea id="adresse-eleve" name="adresse" placeholder="Adresse complète"></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Ajouter l'élève</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Liste des élèves -->
+                <div class="table-container">
+                    <h2>Liste des élèves <span id="eleves-total" class="category-count">0 élève(s)</span></h2>
+                    <div id="eleves-grid" class="eleves-grid">
+                        <!-- Élèves chargés dynamiquement -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Évaluation -->
+        <div id="evaluation-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="home">← Retour à l'accueil</button>
+                
+                <div class="header">
+                    <h1>📊 Évaluation</h1>
+                    <p>Créer et réaliser des évaluations par compétences</p>
+                </div>
+
+                <div class="card-grid">
+                    <div class="card" data-action="creer-session-evaluation">
+                        <div class="card-icon">➕</div>
+                        <h2>Créer une session d'évaluation</h2>
+                        <p>Créer une nouvelle session basée sur un TP ou une évaluation</p>
+                    </div>
+
+                    <div class="card" data-action="gerer-sessions-evaluation">
+                        <div class="card-icon">📋</div>
+                        <h2>Gérer les sessions</h2>
+                        <p>Voir et gérer les sessions d'évaluation existantes</p>
+                    </div>
+
+                    <div class="card" data-action="evaluer-session">
+                        <div class="card-icon">✏️</div>
+                        <h2>Évaluer</h2>
+                        <p>Réaliser l'évaluation des groupes d'élèves</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Créer Session d'Évaluation -->
+        <div id="creer-session-evaluation-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="evaluation">← Retour à l'évaluation</button>
+                
+                <div class="header">
+                    <h1>➕ Créer une session d'évaluation</h1>
+                    <p>Configurer une nouvelle session d'évaluation</p>
+                </div>
+
+                <div class="form-container">
+                    <form id="session-evaluation-form" class="form">
+                        <div class="form-group">
+                            <label for="nom-session">Nom de la session *</label>
+                            <input type="text" id="nom-session" name="nom" required placeholder="Ex: TP Chimie - Classe 2nde A">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="type-source">Type de source *</label>
+                            <select id="type-source" name="typeSource" required>
+                                <option value="">Sélectionner le type</option>
+                                <option value="tp">TP (Travail Pratique)</option>
+                                <option value="evaluation">Évaluation</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="source-evaluation">Source *</label>
+                            <select id="source-evaluation" name="sourceId" required>
+                                <option value="">Sélectionner d'abord le type</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="classe-evaluation">Classe *</label>
+                            <select id="classe-evaluation" name="classeId" required>
+                                <option value="">Sélectionner une classe</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="date-evaluation">Date d'évaluation</label>
+                            <input type="date" id="date-evaluation" name="dateEvaluation">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description-session">Description</label>
+                            <textarea id="description-session" name="description" placeholder="Description de la session"></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Créer la session</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Aperçu des compétences -->
+                <div id="competences-preview" class="form-container" style="display: none;">
+                    <h2>Compétences à évaluer</h2>
+                    <div id="competences-preview-list">
+                        <!-- Compétences chargées dynamiquement -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Gérer Sessions -->
+        <div id="gerer-sessions-evaluation-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="evaluation">← Retour à l'évaluation</button>
+                
+                <div class="header">
+                    <h1>📋 Gérer les sessions d'évaluation</h1>
+                    <p>Voir et gérer toutes les sessions d'évaluation</p>
+                </div>
+
+                <div class="table-container">
+                    <h2>Sessions d'évaluation</h2>
+                    <table id="sessions-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Type</th>
+                                <th>Source</th>
+                                <th>Classe</th>
+                                <th>Date</th>
+                                <th>Groupes</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Données chargées dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Configurer Groupes -->
+        <div id="configurer-groupes-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="gerer-sessions-evaluation">← Retour aux sessions</button>
+                
+                <div class="header">
+                    <h1 id="configurer-groupes-titre">👥 Configurer les groupes</h1>
+                    <p>Organiser les élèves en groupes pour l'évaluation</p>
+                </div>
+
+                <!-- Informations de la session -->
+                <div id="session-info" class="form-container">
+                    <!-- Informations chargées dynamiquement -->
+                </div>
+
+                <!-- Gestion des groupes -->
+                <div class="form-container">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-lg);">
+                        <h2>Groupes d'élèves</h2>
+                        <button type="button" id="btn-ajouter-groupe" class="btn-primary">➕ Ajouter un groupe</button>
+                    </div>
+                    
+                    <div id="groupes-container">
+                        <!-- Groupes chargés dynamiquement -->
+                    </div>
+                </div>
+
+                <!-- Élèves non assignés -->
+                <div class="form-container">
+                    <h2>Élèves non assignés</h2>
+                    <div id="eleves-non-assignes" class="eleves-grid">
+                        <!-- Élèves chargés dynamiquement -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Évaluer Session -->
+        <div id="evaluer-session-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="evaluation">← Retour à l'évaluation</button>
+                
+                <div class="header">
+                    <h1>✏️ Sélectionner une session à évaluer</h1>
+                    <p>Choisir une session pour réaliser l'évaluation</p>
+                </div>
+
+                <div class="table-container">
+                    <h2>Sessions disponibles</h2>
+                    <table id="sessions-evaluer-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Type</th>
+                                <th>Source</th>
+                                <th>Classe</th>
+                                <th>Date</th>
+                                <th>Groupes</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Données chargées dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Tableau d'Évaluation -->
+        <div id="tableau-evaluation-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="evaluer-session">← Retour à la sélection</button>
+                
+                <div class="header">
+                    <h1 id="tableau-evaluation-titre">📊 Tableau d'évaluation</h1>
+                    <p>Évaluer les groupes d'élèves sur les compétences</p>
+                </div>
+
+                <!-- Informations de la session -->
+                <div id="evaluation-session-info" class="form-container">
+                    <!-- Informations chargées dynamiquement -->
+                </div>
+
+                <!-- Tableau d'évaluation -->
+                <div class="table-container">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-lg);">
+                        <h2>Évaluation par compétences</h2>
+                        <button type="button" id="btn-sauvegarder-evaluation" class="btn-primary">💾 Sauvegarder</button>
+                    </div>
+                    
+                    <div id="tableau-evaluation-container" class="evaluation-table-container">
+                        <!-- Tableau chargé dynamiquement -->
+                    </div>
+                </div>
+
+                <!-- Légende des niveaux -->
+                <div class="form-container">
+                    <h3>Légende des niveaux d'acquisition</h3>
+                    <div class="legende-niveaux">
+                        <div class="niveau-item">
+                            <span class="niveau-badge niveau-na">NA</span>
+                            <span>Non Acquis</span>
+                        </div>
+                        <div class="niveau-item">
+                            <span class="niveau-badge niveau-eva">EVA</span>
+                            <span>En Voie d'Acquisition</span>
+                        </div>
+                        <div class="niveau-item">
+                            <span class="niveau-badge niveau-a">A</span>
+                            <span>Acquis</span>
+                        </div>
+                        <div class="niveau-item">
+                            <span class="niveau-badge niveau-ae">AE</span>
+                            <span>Acquis Expert</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Traitement -->
+        <div id="traitement-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="home">← Retour à l'accueil</button>
+                
+                <div class="header">
+                    <h1>📈 Traitement des résultats</h1>
+                    <p>Visualiser et analyser les résultats d'évaluation</p>
+                </div>
+
+                <!-- Premier bloc pour visualiser les résultats d'un TP -->
+                <div id="resultats-tp" class="tab-content active">
+                  <div class="form-container">
+                    <h2>Visualiser les résultats pour un TP ou une évaluation</h2>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label for="traitement-type">Type de source *</label>
+                        <select id="traitement-type" name="type" required>
+                          <option value="">Sélectionner le type</option>
+                          <option value="tp">TP</option>
+                          <option value="evaluation">Évaluation</option>
+                        </select>
+                      </div>
+
+                      <div class="form-group">
+                        <label for="traitement-source">Source *</label>
+                        <select id="traitement-source" name="sourceId" required disabled>
+                          <option value="">Sélectionner d'abord le type</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="form-actions">
+                      <button id="afficher-resultats-tp" class="btn-primary" disabled>Afficher les résultats</button>
+                      <button id="exporter-resultats-tp" class="btn-secondary" disabled>Exporter en CSV</button>
+                      <button id="importer-resultats-tp" class="btn-secondary" disabled>Importer des résultats</button>
+                    </div>
+
+                    <!-- Zone d'import -->
+                    <div id="import-resultats-tp-section" class="import-section" style="display: none;">
+                      <h3>📥 Importer des résultats</h3>
+                      <label for="resultats-tp-file" class="file-label">
+                        📂 Choisir un fichier CSV
+                      </label>
+                      <input type="file" id="resultats-tp-file" accept=".csv" style="display: none;">
+                      <button id="confirmer-import-tp" class="btn-primary" disabled>Confirmer l'import</button>
+                    </div>
+                  </div>
+
+                  <!-- Résultats -->
+                  <div id="resultats-tp-container" style="display: none;">
+                    <!-- Contenu généré dynamiquement -->
+                  </div>
+                </div>
+
+                <!-- Deuxième bloc pour visualiser les résultats d'une classe -->
+                <div id="resultats-classe" class="tab-content">
+                    <div class="form-container">
+                        <h2>Visualiser les résultats d'une classe</h2>
+
+                        <div class="form-group">
+                          <label for="traitement-classe">Classe *</label>
+                          <select id="traitement-classe" name="classeId" required>
+                            <option value="">Sélectionner une classe</option>
+                          </select>
+                        </div>
+
+                        <div class="form-actions">
+                          <button id="afficher-resultats-classe" class="btn-primary" disabled>Afficher les résultats</button>
+                          <button id="exporter-resultats-classe" class="btn-secondary" disabled>Exporter en CSV</button>
+                          <button id="importer-resultats-classe" class="btn-secondary" disabled>Importer des résultats</button>
+                        </div>
+
+                        <!-- Zone d'import -->
+                        <div id="import-resultats-classe-section" class="import-section" style="display: none;">
+                          <h3>📥 Importer des résultats</h3>
+                          <label for="resultats-classe-file" class="file-label">
+                            📂 Choisir un fichier CSV
+                          </label>
+                          <input type="file" id="resultats-classe-file" accept=".csv" style="display: none;">
+                          <button id="confirmer-import-classe" class="btn-primary" disabled>Confirmer l'import</button>
+                        </div>
+                    </div>
+
+                    <!-- Résultats -->
+                    <div id="resultats-classe-container" style="display: none;">
+                        <!-- Contenu généré dynamiquement -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Page Créer Classe -->
+        <div id="creer-classe-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="gestion-classes">← Retour aux classes</button>
+                
+                <div class="header">
+                    <h1>➕ Créer une classe</h1>
+                    <p>Ajouter une nouvelle classe au système</p>
+                </div>
+
+                <div class="form-container">
+                    <form id="classe-form" class="form">
+                        <div class="form-group">
+                            <label for="nom-classe">Nom de la classe *</label>
+                            <input type="text" id="nom-classe" name="nom" required placeholder="Ex: 2nde A, 1ère S1, Term ES2">
+                            <small>Le nom doit être unique pour le niveau sélectionné</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="niveau-classe">Niveau *</label>
+                            <select id="niveau-classe" name="niveau" required>
+                                <option value="">Chargement...</option>
+                            </select>
+                            <button type="button" id="btn-gerer-niveaux" class="btn-link">Gérer les niveaux</button>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Créer la classe</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="table-container">
+                    <h2>Classes existantes</h2>
+                    <table id="classes-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Niveau</th>
+                                <th>Date de création</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Données chargées dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Créer Niveau -->
+        <div id="creer-niveau-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="gestion-niveaux">← Retour aux niveaux</button>
+                
+                <div class="header">
+                    <h1>➕ Créer un niveau</h1>
+                    <p>Ajouter un nouveau niveau scolaire</p>
+                </div>
+
+                <div class="form-container">
+                    <form id="niveau-form" class="form">
+                        <div class="form-group">
+                            <label for="nom-niveau">Nom du niveau *</label>
+                            <input type="text" id="nom-niveau" name="nom" required placeholder="Ex: 2nde, 1ère S, Terminale ES">
+                            <small>Le nom doit être unique</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description-niveau">Description</label>
+                            <textarea id="description-niveau" name="description" placeholder="Description optionnelle du niveau"></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Créer le niveau</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="table-container">
+                    <h2>Niveaux existants</h2>
+                    <table id="niveaux-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Description</th>
+                                <th>Date de création</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Données chargées dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Créer Compétence -->
+        <div id="creer-competence-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="gestion-competences">← Retour aux compétences</button>
+                
+                <div class="header">
+                    <h1>➕ Créer une compétence</h1>
+                    <p>Ajouter une nouvelle compétence à évaluer</p>
+                </div>
+
+                <div class="form-container">
+                    <form id="competence-form" class="form">
+                        <div class="form-group">
+                            <label for="code-competence">Code de la compétence *</label>
+                            <input type="text" id="code-competence" name="code" required placeholder="Ex: APP1, ANA2, REA3">
+                            <small>Code unique pour identifier la compétence</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nom-competence">Nom de la compétence *</label>
+                            <input type="text" id="nom-competence" name="nom" required placeholder="Ex: Analyser un problème">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="categorie-competence">Catégorie *</label>
+                            <select id="categorie-competence" name="categorie" required>
+                                <option value="">Sélectionner une catégorie</option>
+                                <option value="S'APPROPRIER">S'APPROPRIER</option>
+                                <option value="ANALYSER">ANALYSER</option>
+                                <option value="REALISER">REALISER</option>
+                                <option value="VALIDER">VALIDER</option>
+                                <option value="COMMUNIQUER">COMMUNIQUER</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description-competence">Description</label>
+                            <textarea id="description-competence" name="description" placeholder="Description détaillée de la compétence"></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Créer la compétence</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="table-container">
+                    <h2>Compétences existantes</h2>
+                    <div id="competences-overview" class="categories-overview">
+                        <!-- Données chargées dynamiquement -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Créer TP -->
+        <div id="creer-tp-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="gestion-tp">← Retour aux TP</button>
+                
+                <div class="header">
+                    <h1>➕ Créer un TP</h1>
+                    <p>Ajouter un nouveau travail pratique</p>
+                </div>
+
+                <div class="form-container">
+                    <form id="tp-form" class="form">
+                        <div class="form-group">
+                            <label for="code-tp">Code du TP *</label>
+                            <input type="text" id="code-tp" name="code" required placeholder="Ex: TP01, TP_CHIMIE_01">
+                            <small>Code unique pour identifier le TP</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nom-tp">Nom du TP *</label>
+                            <input type="text" id="nom-tp" name="nom" required placeholder="Ex: Dosage par titrage">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="niveau-tp">Niveau *</label>
+                            <select id="niveau-tp" name="niveauId" required>
+                                <option value="">Sélectionner un niveau</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description-tp">Description</label>
+                            <textarea id="description-tp" name="description" placeholder="Description du TP"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Compétences associées</label>
+                            <div id="competences-tp-list" class="competences-list">
+                                <!-- Chargé dynamiquement -->
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Créer le TP</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="table-container">
+                    <h2>TP existants</h2>
+                    <table id="tp-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Nom</th>
+                                <th>Niveau</th>
+                                <th>Compétences</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Données chargées dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Créer Évaluation -->
+        <div id="creer-evaluation-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="gestion-evaluations">← Retour aux évaluations</button>
+                
+                <div class="header">
+                    <h1>➕ Créer une évaluation</h1>
+                    <p>Ajouter une nouvelle évaluation</p>
+                </div>
+
+                <div class="form-container">
+                    <form id="evaluation-form" class="form">
+                        <div class="form-group">
+                            <label for="code-evaluation">Code de l'évaluation *</label>
+                            <input type="text" id="code-evaluation" name="code" required placeholder="Ex: EVAL01, EVAL_PHYSIQUE_01">
+                            <small>Code unique pour identifier l'évaluation</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nom-evaluation">Nom de l'évaluation *</label>
+                            <input type="text" id="nom-evaluation" name="nom" required placeholder="Ex: Évaluation sur les forces">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="niveau-evaluation">Niveau *</label>
+                            <select id="niveau-evaluation" name="niveauId" required>
+                                <option value="">Sélectionner un niveau</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description-evaluation">Description</label>
+                            <textarea id="description-evaluation" name="description" placeholder="Description de l'évaluation"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Compétences associées</label>
+                            <div id="competences-evaluation-list" class="competences-list">
+                                <!-- Chargé dynamiquement -->
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Créer l'évaluation</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="table-container">
+                    <h2>Évaluations existantes</h2>
+                    <table id="evaluation-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Nom</th>
+                                <th>Niveau</th>
+                                <th>Compétences</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Données chargées dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Modifier Classe -->
+        <div id="modifier-classe-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="gestion-classes">← Retour aux classes</button>
+                
+                <div class="header">
+                    <h1>✏️ Modifier une classe</h1>
+                    <p>Sélectionner une classe à modifier</p>
+                </div>
+
+                <div class="table-container">
+                    <h2>Sélectionner une classe</h2>
+                    <table id="modifier-classes-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Niveau</th>
+                                <th>Date de création</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Données chargées dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Supprimer Classe -->
+        <div id="supprimer-classe-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="gestion-classes">← Retour aux classes</button>
+                
+                <div class="header">
+                    <h1>🗑️ Supprimer une classe</h1>
+                    <p>Sélectionner une classe à supprimer</p>
+                </div>
+
+                <div class="warning-container">
+                    <div class="warning-icon">⚠️</div>
+                    <h2>Attention</h2>
+                    <p class="warning-text">La suppression d'une classe supprimera également tous les élèves associés et leurs évaluations.</p>
+                    <p class="warning-text">Cette action est irréversible.</p>
+                </div>
+
+                <div class="table-container">
+                    <h2>Sélectionner une classe</h2>
+                    <table id="supprimer-classes-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Niveau</th>
+                                <th>Nb élèves</th>
+                                <th>Date de création</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Données chargées dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Afficher Classe -->
+        <div id="afficher-classe-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="gestion-classes">← Retour aux classes</button>
+                
+                <div class="header">
+                    <h1>👁️ Afficher une classe</h1>
+                    <p>Sélectionner une classe à afficher</p>
+                </div>
+
+                <div class="table-container">
+                    <h2>Sélectionner une classe</h2>
+                    <table id="afficher-classes-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Niveau</th>
+                                <th>Nb élèves</th>
+                                <th>Date de création</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Données chargées dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Détails Classe -->
+        <div id="details-classe-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="afficher-classe">← Retour à la liste</button>
+                
+                <div class="header">
+                    <h1 id="details-classe-titre">Détails de la classe</h1>
+                    <p>Informations complètes et export des données</p>
+                </div>
+
+                <div id="details-classe-content">
+                    <!-- Contenu chargé dynamiquement -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Pages pour les autres entités (niveaux, compétences, etc.) -->
+        <!-- Modifier Niveau -->
+        <div id="modifier-niveau-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="gestion-niveaux">← Retour aux niveaux</button>
+                
+                <div class="header">
+                    <h1>✏️ Modifier un niveau</h1>
+                    <p>Sélectionner un niveau à modifier</p>
+                </div>
+
+                <div class="table-container">
+                    <h2>Sélectionner un niveau</h2>
+                    <table id="modifier-niveaux-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Description</th>
+                                <th>Date de création</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Données chargées dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Supprimer Niveau -->
+        <div id="supprimer-niveau-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="gestion-niveaux">← Retour aux niveaux</button>
+                
+                <div class="header">
+                    <h1>🗑️ Supprimer un niveau</h1>
+                    <p>Sélectionner un niveau à supprimer</p>
+                </div>
+
+                <div class="warning-container">
+                    <div class="warning-icon">⚠️</div>
+                    <h2>Attention</h2>
+                    <p class="warning-text">La suppression d'un niveau supprimera également toutes les classes associées et leurs élèves.</p>
+                    <p class="warning-text">Cette action est irréversible.</p>
+                </div>
+
+                <div class="table-container">
+                    <h2>Sélectionner un niveau</h2>
+                    <table id="supprimer-niveaux-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Description</th>
+                                <th>Nb classes</th>
+                                <th>Date de création</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Données chargées dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Afficher Niveau -->
+        <div id="afficher-niveau-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="gestion-niveaux">← Retour aux niveaux</button>
+                
+                <div class="header">
+                    <h1>👁️ Afficher un niveau</h1>
+                    <p>Sélectionner un niveau à afficher</p>
+                </div>
+
+                <div class="table-container">
+                    <h2>Sélectionner un niveau</h2>
+                    <table id="afficher-niveaux-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Description</th>
+                                <th>Nb classes</th>
+                                <th>Date de création</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Données chargées dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modifier Compétence -->
+        <div id="modifier-competence-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="gestion-competences">← Retour aux compétences</button>
+                
+                <div class="header">
+                    <h1>✏️ Modifier une compétence</h1>
+                    <p>Sélectionner une compétence à modifier</p>
+                </div>
+
+                <div class="table-container">
+                    <h2>Sélectionner une compétence</h2>
+                    <div id="modifier-competences-overview" class="categories-overview">
+                        <!-- Données chargées dynamiquement -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Supprimer Compétence -->
+        <div id="supprimer-competence-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="gestion-competences">← Retour aux compétences</button>
+                
+                <div class="header">
+                    <h1>🗑️ Supprimer une compétence</h1>
+                    <p>Sélectionner une compétence à supprimer</p>
+                </div>
+
+                <div class="warning-container">
+                    <div class="warning-icon">⚠️</div>
+                    <h2>Attention</h2>
+                    <p class="warning-text">La suppression d'une compétence la retirera de tous les TP et évaluations qui l'utilisent.</p>
+                    <p class="warning-text">Cette action est irréversible.</p>
+                </div>
+
+                <div class="table-container">
+                    <h2>Sélectionner une compétence</h2>
+                    <div id="supprimer-competences-overview" class="categories-overview">
+                        <!-- Données chargées dynamiquement -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Afficher Compétence -->
+        <div id="afficher-competence-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="gestion-competences">← Retour aux compétences</button>
+                
+                <div class="header">
+                    <h1>👁️ Afficher une compétence</h1>
+                    <p>Sélectionner une compétence à afficher</p>
+                </div>
+
+                <div class="table-container">
+                    <h2>Sélectionner une compétence</h2>
+                    <div id="afficher-competences-overview" class="categories-overview">
+                        <!-- Données chargées dynamiquement -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modifier TP -->
+        <div id="modifier-tp-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="gestion-tp">← Retour aux TP</button>
+                
+                <div class="header">
+                    <h1>✏️ Modifier un TP</h1>
+                    <p>Sélectionner un TP à modifier</p>
+                </div>
+
+                <div class="table-container">
+                    <h2>Sélectionner un TP</h2>
+                    <table id="modifier-tp-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Nom</th>
+                                <th>Niveau</th>
+                                <th>Compétences</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Données chargées dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Supprimer TP -->
+        <div id="supprimer-tp-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="gestion-tp">← Retour aux TP</button>
+                
+                <div class="header">
+                    <h1>🗑️ Supprimer un TP</h1>
+                    <p>Sélectionner un TP à supprimer</p>
+                </div>
+
+                <div class="table-container">
+                    <h2>Sélectionner un TP</h2>
+                    <table id="supprimer-tp-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Nom</th>
+                                <th>Niveau</th>
+                                <th>Compétences</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Données chargées dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Afficher TP -->
+        <div id="afficher-tp-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="gestion-tp">← Retour aux TP</button>
+                
+                <div class="header">
+                    <h1>👁️ Afficher un TP</h1>
+                    <p>Sélectionner un TP à afficher</p>
+                </div>
+
+                <div class="table-container">
+                    <h2>Sélectionner un TP</h2>
+                    <table id="afficher-tp-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Nom</th>
+                                <th>Niveau</th>
+                                <th>Compétences</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Données chargées dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modifier Évaluation -->
+        <div id="modifier-evaluation-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="gestion-evaluations">← Retour aux évaluations</button>
+                
+                <div class="header">
+                    <h1>✏️ Modifier une évaluation</h1>
+                    <p>Sélectionner une évaluation à modifier</p>
+                </div>
+
+                <div class="table-container">
+                    <h2>Sélectionner une évaluation</h2>
+                    <table id="modifier-evaluation-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Nom</th>
+                                <th>Niveau</th>
+                                <th>Compétences</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Données chargées dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Supprimer Évaluation -->
+        <div id="supprimer-evaluation-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="gestion-evaluations">← Retour aux évaluations</button>
+                
+                <div class="header">
+                    <h1>🗑️ Supprimer une évaluation</h1>
+                    <p>Sélectionner une évaluation à supprimer</p>
+                </div>
+
+                <div class="table-container">
+                    <h2>Sélectionner une évaluation</h2>
+                    <table id="supprimer-evaluation-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Nom</th>
+                                <th>Niveau</th>
+                                <th>Compétences</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Données chargées dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Afficher Évaluation -->
+        <div id="afficher-evaluation-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="gestion-evaluations">← Retour aux évaluations</button>
+                
+                <div class="header">
+                    <h1>👁️ Afficher une évaluation</h1>
+                    <p>Sélectionner une évaluation à afficher</p>
+                </div>
+
+                <div class="table-container">
+                    <h2>Sélectionner une évaluation</h2>
+                    <table id="afficher-evaluation-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Nom</th>
+                                <th>Niveau</th>
+                                <th>Compétences</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Données chargées dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modales -->
+        <div id="confirmation-modal" class="modal">
+            <div class="modal-content">
+                <h3 id="modal-title">Confirmation</h3>
+                <p id="modal-message">Êtes-vous sûr de vouloir effectuer cette action ?</p>
+                <div class="modal-actions">
+                    <button id="modal-cancel" class="btn-secondary">Annuler</button>
+                    <button id="modal-confirm" class="btn-danger">Confirmer</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="alert-modal" class="modal">
+            <div class="modal-content">
+                <h3 id="alert-title">Information</h3>
+                <p id="alert-message">Message d'information</p>
+                <div class="modal-actions">
+                    <button id="alert-ok" class="btn-primary">OK</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal d'édition de classe -->
+        <div id="edit-classe-modal" class="modal">
+            <div class="modal-content">
+                <h3>Modifier la classe</h3>
+                <form id="edit-classe-form">
+                    <div class="form-group">
+                        <label for="edit-nom-classe">Nom de la classe *</label>
+                        <input type="text" id="edit-nom-classe" name="nom" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-niveau-classe">Niveau *</label>
+                        <select id="edit-niveau-classe" name="niveau" required>
+                            <!-- Options chargées dynamiquement -->
+                        </select>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" id="cancel-edit-classe" class="btn-secondary">Annuler</button>
+                        <button type="submit" class="btn-primary">Sauvegarder</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal d'édition de niveau -->
+        <div id="edit-niveau-modal" class="modal">
+            <div class="modal-content">
+                <h3>Modifier le niveau</h3>
+                <form id="edit-niveau-form">
+                    <div class="form-group">
+                        <label for="edit-nom-niveau">Nom du niveau *</label>
+                        <input type="text" id="edit-nom-niveau" name="nom" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-description-niveau">Description</label>
+                        <textarea id="edit-description-niveau" name="description"></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" id="cancel-edit-niveau" class="btn-secondary">Annuler</button>
+                        <button type="submit" class="btn-primary">Sauvegarder</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal d'édition de compétence -->
+        <div id="edit-competence-modal" class="modal">
+            <div class="modal-content">
+                <h3>Modifier la compétence</h3>
+                <form id="edit-competence-form">
+                    <div class="form-group">
+                        <label for="edit-code-competence">Code de la compétence *</label>
+                        <input type="text" id="edit-code-competence" name="code" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-nom-competence">Nom de la compétence *</label>
+                        <input type="text" id="edit-nom-competence" name="nom" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-categorie-competence">Catégorie *</label>
+                        <select id="edit-categorie-competence" name="categorie" required>
+                            <option value="S'APPROPRIER">S'APPROPRIER</option>
+                            <option value="ANALYSER">ANALYSER</option>
+                            <option value="REALISER">REALISER</option>
+                            <option value="VALIDER">VALIDER</option>
+                            <option value="COMMUNIQUER">COMMUNIQUER</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-description-competence">Description</label>
+                        <textarea id="edit-description-competence" name="description"></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" id="cancel-edit-competence" class="btn-secondary">Annuler</button>
+                        <button type="submit" class="btn-primary">Sauvegarder</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal d'édition d'élève -->
+        <div id="edit-eleve-modal" class="modal">
+            <div class="modal-content">
+                <h3>Modifier l'élève</h3>
+                <form id="edit-eleve-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-nom-eleve">Nom *</label>
+                            <input type="text" id="edit-nom-eleve" name="nom" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-prenom-eleve">Prénom *</label>
+                            <input type="text" id="edit-prenom-eleve" name="prenom" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-date-naissance-eleve">Date de naissance</label>
+                            <input type="date" id="edit-date-naissance-eleve" name="dateNaissance">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-email-eleve">Email</label>
+                            <input type="email" id="edit-email-eleve" name="email">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-telephone-eleve">Téléphone</label>
+                            <input type="tel" id="edit-telephone-eleve" name="telephone">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-photo-eleve">Photo (URL)</label>
+                            <input type="url" id="edit-photo-eleve" name="photo">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-adresse-eleve">Adresse</label>
+                        <textarea id="edit-adresse-eleve" name="adresse"></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" id="cancel-edit-eleve" class="btn-secondary">Annuler</button>
+                        <button type="submit" class="btn-primary">Sauvegarder</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal d'ajout de groupe -->
+        <div id="add-groupe-modal" class="modal">
+            <div class="modal-content">
+                <h3>Ajouter un groupe</h3>
+                <form id="add-groupe-form">
+                    <div class="form-group">
+                        <label for="nom-groupe">Nom du groupe *</label>
+                        <input type="text" id="nom-groupe" name="nom" required placeholder="Ex: Groupe A, Équipe 1">
+                    </div>
+                    <div class="form-group">
+                        <label for="description-groupe">Description</label>
+                        <textarea id="description-groupe" name="description" placeholder="Description optionnelle du groupe"></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" id="cancel-add-groupe" class="btn-secondary">Annuler</button>
+                        <button type="submit" class="btn-primary">Créer le groupe</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="ui.js"></script>
+    <script src="utils.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
