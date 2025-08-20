@@ -83,6 +83,20 @@ class App {
       });
     }
 
+    const cancelEditTp = document.getElementById('cancel-edit-tp');
+    if (cancelEditTp) {
+      cancelEditTp.addEventListener('click', () => {
+        this.uiManager.hideModal('edit-tp-modal');
+      });
+    }
+
+    const cancelEditEvaluation = document.getElementById('cancel-edit-evaluation');
+    if (cancelEditEvaluation) {
+      cancelEditEvaluation.addEventListener('click', () => {
+        this.uiManager.hideModal('edit-evaluation-modal');
+      });
+    }
+
     // Fermer les modales en cliquant à l'extérieur
     document.addEventListener('click', (e) => {
       if (e.target.classList.contains('modal')) {
@@ -132,11 +146,23 @@ class App {
     const traitementType = document.getElementById('traitement-type');
     if (traitementType) {
       traitementType.addEventListener('change', () => {
-        this.loadTraitementSourcesSelect(); // On utilise this. pour appeler la méthode de la classe
-        // ...
-    });
-}
+        this.loadTraitementSourcesSelect();
+      });
+    }
 
+    const afficherResultatsTpBtn = document.getElementById('afficher-resultats-tp');
+    if (afficherResultatsTpBtn) {
+        afficherResultatsTpBtn.addEventListener('click', () => {
+            this.afficherResultatsParSource();
+        });
+    }
+
+    const afficherResultatsClasseBtn = document.getElementById('afficher-resultats-classe');
+    if (afficherResultatsClasseBtn) {
+        afficherResultatsClasseBtn.addEventListener('click', () => {
+            this.afficherResultatsParClasse();
+        });
+    }
   }
 
   setupFormHandlers() {
@@ -245,6 +271,24 @@ class App {
       editEleveForm.addEventListener('submit', (e) => {
         e.preventDefault();
         this.handleEditEleve(e);
+      });
+    }
+
+    // Formulaire d'édition de TP
+    const editTpForm = document.getElementById('edit-tp-form');
+    if (editTpForm) {
+      editTpForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        this.handleEditTP(e);
+      });
+    }
+
+    // Formulaire d'édition d'évaluation
+    const editEvaluationForm = document.getElementById('edit-evaluation-form');
+    if (editEvaluationForm) {
+      editEvaluationForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        this.handleEditEvaluation(e);
       });
     }
   }
@@ -1452,9 +1496,225 @@ class App {
   }
 
   loadTraitementData() {
-  this.loadTraitementSourcesSelect();
-  this.loadTraitementClassesSelect();
-}
+    this.loadTraitementSourcesSelect();
+    this.loadTraitementClassesSelect();
+  }
+
+  loadTraitementSourcesSelect() {
+    const type = document.getElementById('traitement-type').value;
+    const sourceSelect = document.getElementById('traitement-source');
+    const afficherBtn = document.getElementById('afficher-resultats-tp');
+
+    if (!sourceSelect || !afficherBtn) return;
+
+    sourceSelect.innerHTML = '<option value="">Sélectionner une source</option>';
+    sourceSelect.disabled = true;
+    afficherBtn.disabled = true;
+
+    if (!type) {
+      sourceSelect.innerHTML = '<option value="">Sélectionner d\'abord le type</option>';
+      return;
+    };
+
+    let sources = [];
+    if (type === 'tp') {
+        sources = this.dataManager.getTPs();
+    } else if (type === 'evaluation') {
+        sources = this.dataManager.getEvaluations();
+    }
+
+    if (sources.length === 0) {
+        sourceSelect.innerHTML = `<option value="">Aucune source de type '${type}' trouvée</option>`;
+        return;
+    }
+
+    sources.forEach(source => {
+        const option = document.createElement('option');
+        option.value = source.id;
+        option.textContent = `${source.code} - ${source.nom}`;
+        sourceSelect.appendChild(option);
+    });
+
+    sourceSelect.disabled = false;
+
+    sourceSelect.onchange = () => {
+        afficherBtn.disabled = !sourceSelect.value;
+    };
+  }
+
+  loadTraitementClassesSelect() {
+      const classeSelect = document.getElementById('traitement-classe');
+      const afficherBtn = document.getElementById('afficher-resultats-classe');
+
+      if (!classeSelect || !afficherBtn) return;
+
+      const classes = this.dataManager.getClasses();
+      const niveaux = this.dataManager.getNiveaux();
+
+      classeSelect.innerHTML = '<option value="">Sélectionner une classe</option>';
+      afficherBtn.disabled = true;
+
+      classes.forEach(classe => {
+          const niveau = niveaux.find(n => n.id === classe.niveauId);
+          const option = document.createElement('option');
+          option.value = classe.id;
+          option.textContent = `${classe.nom} (${niveau ? niveau.nom : 'N/A'})`;
+          classeSelect.appendChild(option);
+      });
+
+      classeSelect.onchange = () => {
+          afficherBtn.disabled = !classeSelect.value;
+      };
+  }
+
+  afficherResultatsParSource() {
+      const sourceType = document.getElementById('traitement-type').value;
+      const sourceId = document.getElementById('traitement-source').value;
+      const container = document.getElementById('resultats-tp-container');
+
+      if (!sourceType || !sourceId || !container) {
+          this.uiManager.showAlert('Erreur', 'Veuillez sélectionner un type et une source.');
+          return;
+      }
+
+      const source = sourceType === 'tp'
+          ? this.dataManager.getTPById(sourceId)
+          : this.dataManager.getEvaluationById(sourceId);
+
+      const results = this.dataManager.getResultatsBySource(sourceType, sourceId);
+      container.style.display = 'block';
+
+      if (results.length === 0) {
+          container.innerHTML = `<p class="text-center text-secondary">Aucun résultat trouvé pour <strong>${source.nom}</strong>.</p>`;
+          return;
+      }
+
+      const eleves = this.dataManager.getEleves();
+      const competences = this.dataManager.getCompetences();
+
+      const uniqueEleveIds = [...new Set(results.map(r => r.eleveId))];
+      const uniqueCompetenceIds = [...new Set(results.map(r => r.competenceId))];
+
+      const tableEleves = uniqueEleveIds.map(id => eleves.find(e => e.id === id)).filter(Boolean);
+      const tableCompetences = uniqueCompetenceIds.map(id => competences.find(c => c.id === id)).filter(Boolean);
+
+      const tableId = 'resultats-source-table';
+      container.innerHTML = `
+          <h3>Résultats pour ${source.nom}</h3>
+          <div class="table-container evaluation-table-container">
+               <table id="${tableId}" class="data-table evaluation-table">
+                  <thead></thead>
+                  <tbody></tbody>
+               </table>
+          </div>`;
+
+      const table = document.getElementById(tableId);
+      const thead = table.querySelector('thead');
+      const tbody = table.querySelector('tbody');
+
+      const headerRow = document.createElement('tr');
+      const thEleve = document.createElement('th');
+      thEleve.textContent = 'Élève';
+      headerRow.appendChild(thEleve);
+      tableCompetences.forEach(c => {
+        const th = document.createElement('th');
+        th.textContent = c.code;
+        th.title = c.nom;
+        headerRow.appendChild(th);
+      });
+      thead.appendChild(headerRow);
+
+      tableEleves.forEach(eleve => {
+          const tr = document.createElement('tr');
+          const tdEleve = document.createElement('td');
+          tdEleve.textContent = `${eleve.prenom} ${eleve.nom}`;
+          tr.appendChild(tdEleve);
+          tableCompetences.forEach(competence => {
+              const td = document.createElement('td');
+              const result = results.find(r => r.eleveId === eleve.id && r.competenceId === competence.id);
+              const niveau = result ? result.niveauAcquisition : '-';
+              td.innerHTML = `<span class="niveau-badge niveau-${niveau.toLowerCase()}">${niveau}</span>`;
+              tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+      });
+  }
+
+  afficherResultatsParClasse() {
+      const classeId = document.getElementById('traitement-classe').value;
+      const container = document.getElementById('resultats-classe-container');
+
+      if (!classeId || !container) {
+          this.uiManager.showAlert('Erreur', 'Veuillez sélectionner une classe.');
+          return;
+      }
+
+      const classe = this.dataManager.getClasseById(classeId);
+      const elevesInClasse = this.dataManager.getElevesByClasse(classeId);
+      const allResults = this.dataManager.getResultats();
+
+      const eleveIds = elevesInClasse.map(e => e.id);
+      const resultsForClasse = allResults.filter(r => eleveIds.includes(r.eleveId));
+
+      container.style.display = 'block';
+
+      if (resultsForClasse.length === 0) {
+          container.innerHTML = `<p class="text-center text-secondary">Aucun résultat trouvé pour la classe <strong>${classe.nom}</strong>.</p>`;
+          return;
+      }
+
+      const competences = this.dataManager.getCompetences();
+      const uniqueCompetenceIds = [...new Set(resultsForClasse.map(r => r.competenceId))];
+      const tableCompetences = uniqueCompetenceIds.map(id => competences.find(c => c.id === id)).filter(Boolean);
+
+      const tableId = 'resultats-classe-table';
+      container.innerHTML = `
+          <h3>Résultats pour la classe ${classe.nom}</h3>
+          <p class="text-secondary">Affiche le résultat le plus récent pour chaque compétence.</p>
+          <div class="table-container evaluation-table-container">
+               <table id="${tableId}" class="data-table evaluation-table">
+                  <thead></thead>
+                  <tbody></tbody>
+               </table>
+          </div>`;
+
+      const table = document.getElementById(tableId);
+      const thead = table.querySelector('thead');
+      const tbody = table.querySelector('tbody');
+
+      const headerRow = document.createElement('tr');
+      const thEleve = document.createElement('th');
+      thEleve.textContent = 'Élève';
+      headerRow.appendChild(thEleve);
+      tableCompetences.forEach(c => {
+        const th = document.createElement('th');
+        th.textContent = c.code;
+        th.title = c.nom;
+        headerRow.appendChild(th);
+      });
+      thead.appendChild(headerRow);
+
+      elevesInClasse.forEach(eleve => {
+          const tr = document.createElement('tr');
+          const tdEleve = document.createElement('td');
+          tdEleve.textContent = `${eleve.prenom} ${eleve.nom}`;
+          tr.appendChild(tdEleve);
+
+          tableCompetences.forEach(competence => {
+              const td = document.createElement('td');
+
+              const studentResultsForCompetence = resultsForClasse
+                  .filter(r => r.eleveId === eleve.id && r.competenceId === competence.id)
+                  .sort((a, b) => new Date(b.dateEvaluation || b.dateCreation) - new Date(a.dateEvaluation || a.dateCreation));
+
+              const mostRecentResult = studentResultsForCompetence[0];
+              const niveau = mostRecentResult ? mostRecentResult.niveauAcquisition : '-';
+              td.innerHTML = `<span class="niveau-badge niveau-${niveau.toLowerCase()}">${niveau}</span>`;
+              tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+      });
+  }
 
   addEleveToGroupe(groupeId, eleveId) {
     // Retirer l'élève de tous les autres groupes d'abord
@@ -1607,6 +1867,7 @@ class App {
 
     const groupes = this.dataManager.getGroupesBySession(this.currentSessionId);
     const eleves = this.dataManager.getEleves();
+    const sessionResults = this.dataManager.getResultats().filter(r => r.sessionId === this.currentSessionId);
 
     const container = document.getElementById('tableau-evaluation-container');
     if (!container) return;
@@ -1683,9 +1944,12 @@ class App {
         });
 
         // Charger la valeur existante
-        const resultat = this.dataManager.getResultat(this.currentSessionId, groupe.id, competence.id);
-        if (resultat) {
-          select.value = resultat.niveau;
+        if (groupe.eleves.length > 0) {
+            const firstEleveId = groupe.eleves[0];
+            const resultat = sessionResults.find(r => r.eleveId === firstEleveId && r.competenceId === competence.id);
+            if (resultat) {
+              select.value = resultat.niveauAcquisition;
+            }
         }
 
         // Event listener pour sauvegarder automatiquement
@@ -1706,7 +1970,55 @@ class App {
   }
 
   saveResultatEvaluation(groupeId, competenceId, niveau) {
-    if (this.dataManager.saveResultat(this.currentSessionId, groupeId, competenceId, niveau)) {
+    const groupe = this.dataManager.getGroupeEvaluationById(groupeId);
+    const session = this.dataManager.getSessionEvaluationById(this.currentSessionId);
+
+    if (!groupe || !session) {
+      console.error("Impossible de sauvegarder le résultat : groupe ou session introuvable.");
+      this.uiManager.showMessage("Erreur de sauvegarde", "error");
+      return;
+    }
+
+    const allResults = this.dataManager.getResultats();
+    let success = true;
+
+    for (const eleveId of groupe.eleves) {
+      const existingResult = allResults.find(r =>
+        r.sessionId === this.currentSessionId &&
+        r.competenceId === competenceId &&
+        r.eleveId === eleveId
+      );
+
+      if (niveau) { // Create or update
+        if (existingResult) {
+          if (!this.dataManager.updateResultat(existingResult.id, { niveauAcquisition: niveau })) {
+            success = false;
+          }
+        } else {
+          const resultatData = {
+            eleveId: eleveId,
+            competenceId: competenceId,
+            sessionId: this.currentSessionId,
+            sourceId: session.sourceId,
+            sourceType: session.typeSource,
+            classeId: session.classeId,
+            niveauAcquisition: niveau,
+            dateEvaluation: session.dateEvaluation || new Date().toISOString()
+          };
+          if (!this.dataManager.createResultat(resultatData)) {
+            success = false;
+          }
+        }
+      } else { // Delete if niveau is empty
+        if (existingResult) {
+          if (!this.dataManager.deleteResultat(existingResult.id)) {
+            success = false;
+          }
+        }
+      }
+    }
+
+    if (success) {
       // Feedback visuel discret
       const select = document.querySelector(`select[data-groupe-id="${groupeId}"][data-competence-id="${competenceId}"]`);
       if (select) {
@@ -1715,6 +2027,8 @@ class App {
           select.style.backgroundColor = '';
         }, 500);
       }
+    } else {
+        this.uiManager.showMessage("Une erreur est survenue lors de la sauvegarde.", "error");
     }
   }
 
@@ -3166,37 +3480,310 @@ class App {
     this.uiManager.showPage('details-classe');
   }
 
-  // Méthodes vides pour les fonctionnalités non encore implémentées
+  loadCompetencesForEdit(containerId, checkedIds = []) {
+    const competences = this.dataManager.getCompetences();
+    const categories = ['S\'APPROPRIER', 'ANALYSER', 'REALISER', 'VALIDER', 'COMMUNIQUER'];
+
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    container.innerHTML = '';
+
+    categories.forEach(categorie => {
+      const competencesCategorie = competences.filter(c => c.categorie === categorie);
+
+      if (competencesCategorie.length > 0) {
+        const section = document.createElement('div');
+        section.className = 'competence-category-section';
+
+        const title = document.createElement('h4');
+        title.textContent = categorie;
+        section.appendChild(title);
+
+        competencesCategorie.forEach(competence => {
+          const checkboxContainer = document.createElement('div');
+          checkboxContainer.className = 'checkbox-container';
+
+          const label = document.createElement('label');
+          label.className = 'checkbox-label';
+
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.value = competence.id;
+          checkbox.name = 'competences';
+          if (checkedIds.includes(competence.id)) {
+            checkbox.checked = true;
+          }
+
+          const codeSpan = document.createElement('span');
+          codeSpan.className = 'competence-code';
+          codeSpan.textContent = competence.code;
+
+          const nomSpan = document.createElement('span');
+          nomSpan.className = 'competence-nom';
+          nomSpan.textContent = competence.nom;
+
+          label.appendChild(checkbox);
+          label.appendChild(codeSpan);
+          label.appendChild(nomSpan);
+          checkboxContainer.appendChild(label);
+          section.appendChild(checkboxContainer);
+        });
+
+        container.appendChild(section);
+      }
+    });
+  }
+
+  // Méthodes pour TP et Evaluations
   editTP(id) {
-    this.uiManager.showAlert('Information', 'La modification des TP sera disponible prochainement.');
+    const tp = this.dataManager.getTPById(id);
+    if (!tp) return;
+
+    this.currentEditingId = id;
+
+    document.getElementById('edit-code-tp').value = tp.code;
+    document.getElementById('edit-nom-tp').value = tp.nom;
+    document.getElementById('edit-description-tp').value = tp.description || '';
+
+    this.loadNiveauxSelect('edit-niveau-tp');
+    document.getElementById('edit-niveau-tp').value = tp.niveauId;
+
+    this.loadCompetencesForEdit('edit-competences-tp-list', tp.competences);
+
+    this.uiManager.showModal('edit-tp-modal');
+  }
+
+  handleEditTP(e) {
+    const formData = new FormData(e.target);
+    const code = formData.get('code').trim();
+    const nom = formData.get('nom').trim();
+    const niveauId = formData.get('niveauId');
+    const description = formData.get('description').trim();
+    const competences = Array.from(document.querySelectorAll('#edit-tp-form input[name="competences"]:checked')).map(cb => cb.value);
+
+    if (!code || !nom || !niveauId) {
+      this.uiManager.showAlert('Erreur', 'Le code, le nom et le niveau sont requis.');
+      return;
+    }
+
+    if (this.dataManager.updateTP(this.currentEditingId, { code, nom, niveauId, description, competences })) {
+      this.uiManager.showMessage('TP modifié avec succès', 'success');
+      this.uiManager.hideModal('edit-tp-modal');
+      this.loadTPData();
+      this.loadModifierTPData();
+    } else {
+      this.uiManager.showMessage('Erreur lors de la modification du TP', 'error');
+    }
   }
 
   deleteTP(id) {
-    this.uiManager.showAlert('Information', 'La suppression des TP sera disponible prochainement.');
+    const tp = this.dataManager.getTPById(id);
+    if (!tp) return;
+
+    this.uiManager.showConfirmation(
+      'Supprimer le TP',
+      `Êtes-vous sûr de vouloir supprimer le TP "${tp.nom}" ?\n\nCette action est irréversible.`,
+      () => {
+        if (this.dataManager.deleteTP(id)) {
+          this.uiManager.showMessage('TP supprimé avec succès', 'success');
+          if (this.uiManager.currentPage === 'creer-tp') this.loadTPData();
+          if (this.uiManager.currentPage === 'supprimer-tp') this.loadSupprimerTPData();
+          if (this.uiManager.currentPage === 'modifier-tp') this.loadModifierTPData();
+        } else {
+          this.uiManager.showMessage('Erreur lors de la suppression du TP', 'error');
+        }
+      }
+    );
   }
 
   viewTPDetails(id) {
-    this.uiManager.showAlert('Information', 'L\'affichage des détails des TP sera disponible prochainement.');
+    const tp = this.dataManager.getTPById(id);
+    if (!tp) return;
+
+    const niveau = this.dataManager.getNiveauById(tp.niveauId);
+    const competences = (tp.competences || []).map(cId => this.dataManager.getCompetenceById(cId)).filter(Boolean);
+
+    const titre = document.getElementById('details-tp-titre');
+    const content = document.getElementById('details-tp-content');
+
+    if (titre) titre.textContent = `Détails du TP: ${tp.code}`;
+
+    if (content) {
+        content.innerHTML = `
+            <div class="details-card">
+                <h3>${tp.code} - ${tp.nom}</h3>
+                <p><strong>Niveau:</strong> ${niveau ? niveau.nom : 'N/A'}</p>
+                <p>${tp.description || 'Aucune description.'}</p>
+                <hr>
+                <h4>Compétences associées (${competences.length})</h4>
+                ${competences.length > 0 ? `
+                    <ul>
+                        ${competences.map(c => `<li><strong>${c.code}</strong> - ${c.nom}</li>`).join('')}
+                    </ul>
+                ` : '<p>Aucune compétence associée.</p>'}
+            </div>
+        `;
+    }
+    this.uiManager.showPage('details-tp-page');
   }
 
   editEvaluation(id) {
-    this.uiManager.showAlert('Information', 'La modification des évaluations sera disponible prochainement.');
+    const evaluation = this.dataManager.getEvaluationById(id);
+    if (!evaluation) return;
+
+    this.currentEditingId = id;
+
+    document.getElementById('edit-code-evaluation').value = evaluation.code;
+    document.getElementById('edit-nom-evaluation').value = evaluation.nom;
+    document.getElementById('edit-description-evaluation').value = evaluation.description || '';
+
+    this.loadNiveauxSelect('edit-niveau-evaluation');
+    document.getElementById('edit-niveau-evaluation').value = evaluation.niveauId;
+
+    this.loadCompetencesForEdit('edit-competences-evaluation-list', evaluation.competences);
+
+    this.uiManager.showModal('edit-evaluation-modal');
+  }
+
+  handleEditEvaluation(e) {
+    const formData = new FormData(e.target);
+    const code = formData.get('code').trim();
+    const nom = formData.get('nom').trim();
+    const niveauId = formData.get('niveauId');
+    const description = formData.get('description').trim();
+    const competences = Array.from(document.querySelectorAll('#edit-evaluation-form input[name="competences"]:checked')).map(cb => cb.value);
+
+    if (!code || !nom || !niveauId) {
+      this.uiManager.showAlert('Erreur', 'Le code, le nom et le niveau sont requis.');
+      return;
+    }
+
+    if (this.dataManager.updateEvaluation(this.currentEditingId, { code, nom, niveauId, description, competences })) {
+      this.uiManager.showMessage('Évaluation modifiée avec succès', 'success');
+      this.uiManager.hideModal('edit-evaluation-modal');
+      this.loadEvaluationsData();
+      this.loadModifierEvaluationsData();
+    } else {
+      this.uiManager.showMessage('Erreur lors de la modification de l\'évaluation', 'error');
+    }
   }
 
   deleteEvaluation(id) {
-    this.uiManager.showAlert('Information', 'La suppression des évaluations sera disponible prochainement.');
+    const evaluation = this.dataManager.getEvaluationById(id);
+    if (!evaluation) return;
+
+    this.uiManager.showConfirmation(
+      'Supprimer l\'évaluation',
+      `Êtes-vous sûr de vouloir supprimer l'évaluation "${evaluation.nom}" ?\n\nCette action est irréversible.`,
+      () => {
+        if (this.dataManager.deleteEvaluation(id)) {
+          this.uiManager.showMessage('Évaluation supprimée avec succès', 'success');
+          if (this.uiManager.currentPage === 'creer-evaluation') this.loadEvaluationsData();
+          if (this.uiManager.currentPage === 'supprimer-evaluation') this.loadSupprimerEvaluationsData();
+          if (this.uiManager.currentPage === 'modifier-evaluation') this.loadModifierEvaluationsData();
+        } else {
+          this.uiManager.showMessage('Erreur lors de la suppression de l\'évaluation', 'error');
+        }
+      }
+    );
   }
 
   viewEvaluationDetails(id) {
-    this.uiManager.showAlert('Information', 'L\'affichage des détails des évaluations sera disponible prochainement.');
+    const evaluation = this.dataManager.getEvaluationById(id);
+    if (!evaluation) return;
+
+    const niveau = this.dataManager.getNiveauById(evaluation.niveauId);
+    const competences = (evaluation.competences || []).map(cId => this.dataManager.getCompetenceById(cId)).filter(Boolean);
+
+    const titre = document.getElementById('details-evaluation-titre');
+    const content = document.getElementById('details-evaluation-content');
+
+    if (titre) titre.textContent = `Détails de l'évaluation: ${evaluation.code}`;
+
+    if (content) {
+        content.innerHTML = `
+            <div class="details-card">
+                <h3>${evaluation.code} - ${evaluation.nom}</h3>
+                <p><strong>Niveau:</strong> ${niveau ? niveau.nom : 'N/A'}</p>
+                <p>${evaluation.description || 'Aucune description.'}</p>
+                <hr>
+                <h4>Compétences associées (${competences.length})</h4>
+                ${competences.length > 0 ? `
+                    <ul>
+                        ${competences.map(c => `<li><strong>${c.code}</strong> - ${c.nom}</li>`).join('')}
+                    </ul>
+                ` : '<p>Aucune compétence associée.</p>'}
+            </div>
+        `;
+    }
+    this.uiManager.showPage('details-evaluation-page');
   }
 
   viewNiveauDetails(id) {
-    this.uiManager.showAlert('Information', 'L\'affichage des détails des niveaux sera disponible prochainement.');
+    const niveau = this.dataManager.getNiveauById(id);
+    if (!niveau) return;
+
+    const classes = this.dataManager.getClassesByNiveau(id);
+
+    const titre = document.getElementById('details-niveau-titre');
+    const content = document.getElementById('details-niveau-content');
+
+    if (titre) titre.textContent = `Détails du niveau: ${niveau.nom}`;
+
+    if (content) {
+        content.innerHTML = `
+            <div class="details-card">
+                <h3>${niveau.nom}</h3>
+                <p>${niveau.description || 'Aucune description.'}</p>
+                <hr>
+                <h4>Classes dans ce niveau (${classes.length})</h4>
+                ${classes.length > 0 ? `
+                    <ul>
+                        ${classes.map(c => `<li>${c.nom}</li>`).join('')}
+                    </ul>
+                ` : '<p>Aucune classe dans ce niveau.</p>'}
+            </div>
+        `;
+    }
+    this.uiManager.showPage('details-niveau-page');
   }
 
   viewCompetenceDetails(id) {
-    this.uiManager.showAlert('Information', 'L\'affichage des détails des compétences sera disponible prochainement.');
+    const competence = this.dataManager.getCompetenceById(id);
+    if (!competence) return;
+
+    const tps = this.dataManager.getTPsUsingCompetence(id);
+    const evaluations = this.dataManager.getEvaluationsUsingCompetence(id);
+
+    const titre = document.getElementById('details-competence-titre');
+    const content = document.getElementById('details-competence-content');
+
+    if (titre) titre.textContent = `Détails: ${competence.code}`;
+
+    if (content) {
+        content.innerHTML = `
+            <div class="details-card">
+                <h3>${competence.code} - ${competence.nom}</h3>
+                <p><strong>Catégorie:</strong> ${competence.categorie}</p>
+                <p>${competence.description || 'Aucune description.'}</p>
+                <hr>
+                <h4>Utilisée dans ${tps.length} TP(s)</h4>
+                ${tps.length > 0 ? `
+                    <ul>
+                        ${tps.map(tp => `<li>${tp.code} - ${tp.nom}</li>`).join('')}
+                    </ul>
+                ` : ''}
+                <h4>Utilisée dans ${evaluations.length} Évaluation(s)</h4>
+                 ${evaluations.length > 0 ? `
+                    <ul>
+                        ${evaluations.map(ev => `<li>${ev.code} - ${ev.nom}</li>`).join('')}
+                    </ul>
+                ` : ''}
+            </div>
+        `;
+    }
+    this.uiManager.showPage('details-competence-page');
   }
 }
 

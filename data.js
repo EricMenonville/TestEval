@@ -11,7 +11,6 @@ class DataManager {
       sessionsEvaluation: 'app_sessions_evaluation',
       groupesEvaluation: 'app_groupes_evaluation',
       evaluationsEleves: 'app_evaluations_eleves',
-      resultatsGroupe: 'app_resultats_groupe', // Anciennement resultatsEvaluation
       resultats: 'app_resultats_evaluation_eleves' // Nouveaux résultats individuels
     };
     
@@ -558,50 +557,6 @@ class DataManager {
     return tousEleves.filter(eleve => !elevesAssignes.has(eleve.id));
   }
 
-  // Gestion des résultats d'évaluation
-  getResultatsEvaluation() {
-    return this.loadData(this.storageKeys.resultatsEvaluation);
-  }
-
-  getResultatsBySession(sessionId) {
-    const resultats = this.getResultatsEvaluation();
-    return resultats.filter(resultat => resultat.sessionId === sessionId);
-  }
-
-  getResultat(sessionId, groupeId, competenceId) {
-    const resultats = this.getResultatsEvaluation();
-    return resultats.find(resultat => 
-      resultat.sessionId === sessionId && 
-      resultat.groupeId === groupeId && 
-      resultat.competenceId === competenceId
-    );
-  }
-
-  saveResultat(sessionId, groupeId, competenceId, niveau) {
-    const resultats = this.getResultatsEvaluation();
-    const existingIndex = resultats.findIndex(resultat => 
-      resultat.sessionId === sessionId && 
-      resultat.groupeId === groupeId && 
-      resultat.competenceId === competenceId
-    );
-
-    const resultat = {
-      id: existingIndex >= 0 ? resultats[existingIndex].id : this.generateId(),
-      sessionId,
-      groupeId,
-      competenceId,
-      niveau,
-      dateModification: new Date().toISOString()
-    };
-
-    if (existingIndex >= 0) {
-      resultats[existingIndex] = resultat;
-    } else {
-      resultats.push(resultat);
-    }
-
-    return this.saveData(this.storageKeys.resultatsEvaluation, resultats);
-  }
 
   // Méthodes utilitaires pour les relations
   getClassesByNiveau(niveauId) {

@@ -35,6 +35,80 @@
                         <p>Analyser les résultats et générer des rapports</p>
                     </div>
                 </div>
+
+<!-- Modal d'édition de TP -->
+<div id="edit-tp-modal" class="modal">
+    <div class="modal-content">
+        <h3>Modifier le TP</h3>
+        <form id="edit-tp-form">
+            <div class="form-group">
+                <label for="edit-code-tp">Code du TP *</label>
+                <input type="text" id="edit-code-tp" name="code" required>
+            </div>
+            <div class="form-group">
+                <label for="edit-nom-tp">Nom du TP *</label>
+                <input type="text" id="edit-nom-tp" name="nom" required>
+            </div>
+            <div class="form-group">
+                <label for="edit-niveau-tp">Niveau *</label>
+                <select id="edit-niveau-tp" name="niveauId" required>
+                    <!-- Options chargées dynamiquement -->
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="edit-description-tp">Description</label>
+                <textarea id="edit-description-tp" name="description"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Compétences associées</label>
+                <div id="edit-competences-tp-list" class="competences-list">
+                    <!-- Chargé dynamiquement -->
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" id="cancel-edit-tp" class="btn-secondary">Annuler</button>
+                <button type="submit" class="btn-primary">Sauvegarder</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal d'édition d'Évaluation -->
+<div id="edit-evaluation-modal" class="modal">
+    <div class="modal-content">
+        <h3>Modifier l'évaluation</h3>
+        <form id="edit-evaluation-form">
+            <div class="form-group">
+                <label for="edit-code-evaluation">Code de l'évaluation *</label>
+                <input type="text" id="edit-code-evaluation" name="code" required>
+            </div>
+            <div class="form-group">
+                <label for="edit-nom-evaluation">Nom de l'évaluation *</label>
+                <input type="text" id="edit-nom-evaluation" name="nom" required>
+            </div>
+            <div class="form-group">
+                <label for="edit-niveau-evaluation">Niveau *</label>
+                <select id="edit-niveau-evaluation" name="niveauId" required>
+                    <!-- Options chargées dynamiquement -->
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="edit-description-evaluation">Description</label>
+                <textarea id="edit-description-evaluation" name="description"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Compétences associées</label>
+                <div id="edit-competences-evaluation-list" class="competences-list">
+                    <!-- Chargé dynamiquement -->
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" id="cancel-edit-evaluation" class="btn-secondary">Annuler</button>
+                <button type="submit" class="btn-primary">Sauvegarder</button>
+            </div>
+        </form>
+    </div>
+</div>
             </div>
         </div>
 
@@ -79,6 +153,58 @@
                         <h2>Évaluations</h2>
                         <p>Créer et gérer les évaluations</p>
                     </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Détails Niveau -->
+        <div id="details-niveau-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="afficher-niveau">← Retour à la liste</button>
+                <div class="header">
+                    <h1 id="details-niveau-titre">Détails du niveau</h1>
+                </div>
+                <div id="details-niveau-content">
+                    <!-- Contenu chargé dynamiquement -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Détails Compétence -->
+        <div id="details-competence-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="afficher-competence">← Retour à la liste</button>
+                <div class="header">
+                    <h1 id="details-competence-titre">Détails de la compétence</h1>
+                </div>
+                <div id="details-competence-content">
+                    <!-- Contenu chargé dynamiquement -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Détails TP -->
+        <div id="details-tp-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="afficher-tp">← Retour à la liste</button>
+                <div class="header">
+                    <h1 id="details-tp-titre">Détails du TP</h1>
+                </div>
+                <div id="details-tp-content">
+                    <!-- Contenu chargé dynamiquement -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Détails Évaluation -->
+        <div id="details-evaluation-page" class="page">
+            <div class="main-content">
+                <button class="btn-back" data-back="afficher-evaluation">← Retour à la liste</button>
+                <div class="header">
+                    <h1 id="details-evaluation-titre">Détails de l'évaluation</h1>
+                </div>
+                <div id="details-evaluation-content">
+                    <!-- Contenu chargé dynamiquement -->
                 </div>
             </div>
         </div>
